@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>项目二 · 短视频广告文案生成与合规评测系统（V1.0 → V2.0）</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C2342'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23D6F04F'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/project.css">
+</head>
+<body>
+  <header class="pnav">
+    <div class="pnav-in">
+      <a class="pbrand" href="index.html">
+        <span class="back-arrow">←</span>
+        <span>返回 3D 工作室</span>
+      </a>
+      <nav class="pnav-links" aria-label="页面目录">
+        <a href="#arch">异构架构</a>
+        <a href="#demo">免 Key 演示台</a>
+        <a href="#eval">回归与对齐</a>
+        <a href="#prd">完整复盘</a>
+        <a href="#badcases">迭代复盘</a>
+      </nav>
+      <div class="pnav-right">
+        <button class="prd-nav-btn" id="openPrdDrawerBtn" type="button">📄 <span class="prd-btn-full">查看 </span>One-Pager PRD</button>
+        <div class="proj-switch" aria-label="切换项目">
+          <a href="project-1.html">项目一</a>
+          <a href="project-2.html" class="cur">项目二</a>
+          <a href="project-3.html">项目三</a>
+        </div>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色模式">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. 首屏英雄区 -->
+    <section class="hero-stage" id="heroStage"></section>
+
+    <!-- 2. Dify 7节点异构工作流高清架构图 -->
+    <section class="block" id="arch">
+      <div class="sec-head">
+        <div>
+          <h2>Dify 7 节点异构工作流架构</h2>
+          <p>3 路并行生成杜绝风格串味，Python 确定性硬扫描 + 类目感知语义改写 + 二次硬复检形成风控闭环，跨家族 Qwen4-Max 独立 Rubric 盲评规避同源护短。</p>
+        </div>
+      </div>
+      <div class="arch-card" id="archCard" role="button" tabindex="0" aria-label="点击放大查看 Dify 7 节点架构图">
+        <img id="archImg" src="" alt="Dify 7 节点异构工作流架构图">
+        <div class="arch-cap" id="archCap"></div>
+      </div>
+    </section>
+
+    <!-- 3. 免 Key 交互式真实工作流演示台 -->
+    <section class="block" id="demo">
+      <div class="sec-head">
+        <div>
+          <h2>免 Key 交互式真实工作流演示台</h2>
+          <p>内置 5 个跨类目典型商品的 V2.0 真实运行记录。选择商品点击「运行工作流」，依次高亮 7 个异构节点并查看真实拦截数、违规修改对照表、3 版合规定稿与 Qwen4-Max 盲评报告。</p>
+        </div>
+      </div>
+
+      <div class="wf-shell">
+        <div class="wf-picker" id="wfPicker" role="tablist" aria-label="选择演示商品"></div>
+
+        <div class="wf-input-bar">
+          <div class="wf-input-meta" id="wfInputMeta"></div>
+          <button type="button" class="wf-run-btn" id="wfRunBtn">▶ 运行 7 节点工作流</button>
+        </div>
+
+        <div class="wf-nodes" id="wfNodes"></div>
+
+        <div class="wf-status-row" id="wfStatusRow"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div class="seg" id="wfOutTabs" role="tablist" aria-label="切换工作流输出视图">
+            <button type="button" class="on" data-tab="table">违规修改对照表</button>
+            <button type="button" data-tab="scripts">3 版合规定稿（A/B/C）</button>
+            <button type="button" data-tab="rubric">Qwen4-Max 盲评与投放建议</button>
+          </div>
+          <span class="cta-note" id="wfApiNote"></span>
+        </div>
+
+        <div class="wf-output-box md-view" id="wfOutputBox"></div>
+      </div>
+    </section>
+
+    <!-- 4. V1.1 → V2.0 全量回归、人机盲评对齐与商业化提效 -->
+    <section class="block" id="eval">
+      <div class="sec-head">
+        <div>
+          <h2>全量回归、人机盲评对齐与商业化核算</h2>
+          <p>基于 5 大类目 15 个商品（45 篇文案，含 10 条高危脏卖点压测 + 5 条温和基线防误杀）全量验证。</p>
+        </div>
+      </div>
+
+      <div class="sub-card" style="margin-bottom:18px">
+        <h3>V1.1 → V2.0 客观硬指标全量回归（15 商品 / 45 篇文案）</h3>
+        <div class="note-callout">
+          <b>评测口径说明：</b>V1.1 裁判采用 <code>Gemini 3.5 Flash</code>，V2.0 切换为更严苛的 <code>Qwen4-Max</code>。为规避跨裁判 <code>Judge Shift</code>（尺子漂移）误差，不直接横向相减不同裁判的主观绝对分，核心迭代收益严格以 6 项客观硬指标验证。
+        </div>
+        <div class="table-wrap"><table class="data-table" id="regTable"></table></div>
+      </div>
+
+      <div class="two-col" style="margin-bottom:18px">
+        <div class="sub-card">
+          <h3>人机盲评对齐校准（5 大类目 20 维度）</h3>
+          <p class="lab-desc">单维度人机一致率（分差 ≤ 1 分）达 <b>19 / 20 = 95.0%</b>（达到工业界 ≥ 80% 验收线）；高危合规一票否决（1 分）同步率 <b>100%</b>。</p>
+          <div class="table-wrap"><table class="data-table" id="alignTable"></table></div>
+        </div>
+
+        <div class="sub-card">
+          <h3>「3 路并行」胜出分布 & 商业化提效核算</h3>
+          <p class="lab-desc">三路风格在 15 商品基线中均衡胜出，验证并行赛马策略的真实业务价值。</p>
+          <div class="table-wrap"><table class="data-table" id="styleTable"></table></div>
+          <div class="table-wrap" style="margin-top:14px"><table class="data-table" id="roiTable"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 完整复盘与 PRD 阅读区 (#prd 锚点) -->
+    <section class="block" id="prd">
+      <div class="sec-head">
+        <div>
+          <h2>完整项目复盘与产品方案（V1.0 → V2.0）</h2>
+          <p>100% 同步自项目定稿复盘文档，支持「3 分钟速读」与「完整版」一键切换。</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <button class="prd-nav-btn" id="openPrdDrawerBtn2" type="button">📄 抽屉阅读 One-Pager PRD</button>
+          <a class="prd-nav-btn" id="prdGhInline" href="#" target="_blank" rel="noopener" style="text-decoration:none">GitHub 原文 ↗</a>
+          <div class="seg" id="prdSeg">
+            <button type="button" class="on" data-prd="quick">3 分钟速读</button>
+            <button type="button" data-prd="full">完整版复盘</button>
+          </div>
+        </div>
+      </div>
+      <div class="prd-wrap" id="prdWrap"></div>
+    </section>
+
+    <!-- 6. Bad Case 与迭代复盘翻转卡墙 -->
+    <section class="block" id="badcases">
+      <div class="sec-head">
+        <div>
+          <h2>关键踩坑与迭代复盘翻转卡</h2>
+          <p>6 个从 V1.0 到 V2.0 的真实系统性问题与校准解法，点击任意卡片翻转查看根因与方案。</p>
+        </div>
+      </div>
+      <div class="bc-grid" id="bcGrid"></div>
+    </section>
+
+    <footer class="pfoot">
+      <a href="project-1.html">← 上一个项目：电商售后 AI 客服中台</a>
+      <a href="project-3.html">下一个项目：飞书多维表格 AI vs WPS 灵犀竞品拆解 →</a>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div>
+      <img id="lbImg" alt="">
+      <p id="lbCap"></p>
+    </div>
+  </div>
+
+  <!-- One-Pager PRD 站内抽屉 -->
+  <div class="drawer-mask" id="prdDrawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="One-Pager PRD">
+      <div class="drawer-head">
+        <span class="drawer-head-title">📄 One-Pager PRD · 短视频广告文案生成与合规评测系统（V2.0）</span>
+        <div class="drawer-head-acts">
+          <a class="drawer-gh" id="drawerGhLink" href="#" target="_blank" rel="noopener">在 GitHub 在线阅读 ↗</a>
+          <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭抽屉">✕</button>
+        </div>
+      </div>
+      <div class="drawer-body md-view" id="drawerBody"></div>
+    </div>
+  </div>
+
+  <script src="data/project2-data.js"></script>
+  <script>
+    "use strict";
+    const P = window.PROJECT2;
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const mdInline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* 深色模式 */
+    (() => {
+      const btn = $("#themeBtn");
+      const apply = on => {
+        document.body.classList.toggle("dark", on);
+        btn.textContent = on ? "☀" : "☾";
+        localStorage.setItem("pm-proj-dark", on ? "1" : "0");
+      };
+      apply(localStorage.getItem("pm-proj-dark") === "1");
+      btn.onclick = () => apply(!document.body.classList.contains("dark"));
+    })();
+
+    /* 轻量 Markdown 渲染器（支持表格、标题、列表、引用、分割线） */
+    function renderMarkdown(md) {
+      const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+      let html = "", i = 0;
+      while (i < lines.length) {
+        const line = lines[i].trim();
+        if (!line) { i++; continue; }
+        if (/^---+$/.test(line)) { html += "<hr>"; i++; continue; }
+        if (line.startsWith("```")) {
+          const codeLines = [];
+          i++;
+          while (i < lines.length && !lines[i].trim().startsWith("```")) {
+            codeLines.push(lines[i]);
+            i++;
+          }
+          i++;
+          html += `<pre><code>${esc(codeLines.join("\n"))}</code></pre>`;
+          continue;
+        }
+        if (line.startsWith("#")) {
+          const m = line.match(/^(#{1,4})\s+(.*)$/);
+          if (m) {
+            const lvl = Math.min(4, Math.max(2, m[1].length));
+            html += `<h${lvl}>${mdInline(m[2])}</h${lvl}>`;
+            i++; continue;
+          }
+        }
+        if (line.startsWith(">")) {
+          const qs = [];
+          while (i < lines.length && lines[i].trim().startsWith(">")) {
+            qs.push(mdInline(lines[i].trim().replace(/^>\s*/, "")));
+            i++;
+          }
+          html += `<blockquote>${qs.join("<br>")}</blockquote>`;
+          continue;
+        }
+        /* Markdown 表格 */
+        if (line.startsWith("|") && i + 1 < lines.length && /^\|[\s:|-]+\|?$/.test(lines[i + 1].trim())) {
+          const parseRow = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+          const headers = parseRow(line);
+          i += 2;
+          const bodyRows = [];
+          while (i < lines.length && lines[i].trim().startsWith("|")) {
+            bodyRows.push(parseRow(lines[i]));
+            i++;
+          }
+          html += `<div class="table-wrap"><table class="data-table"><thead><tr>${headers.map(h => `<th>${mdInline(h)}</th>`).join("")}</tr></thead><tbody>${bodyRows.map(r => `<tr>${r.map(c => `<td>${mdInline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+          continue;
+        }
+        if (/^[-*]\s+/.test(line)) {
+          html += "<ul>";
+          while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+            html += `<li>${mdInline(lines[i].trim().replace(/^[-*]\s+/, ""))}</li>`;
+            i++;
+          }
+          html += "</ul>";
+          continue;
+        }
+        if (/^\d+\.\s+/.test(line)) {
+          html += "<ol>";
+          while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+            html += `<li>${mdInline(lines[i].trim().replace(/^\d+\.\s+/, ""))}</li>`;
+            i++;
+          }
+          html += "</ol>";
+          continue;
+        }
+        html += `<p>${mdInline(line)}</p>`;
+        i++;
+      }
+      return html;
+    }
+
+    /* 拆分 compliance_and_scripts 为「违规修改对照表」与「3 版合规定稿」 */
+    function splitComplianceScripts(md) {
+      const text = String(md || "");
+      const idx = text.search(/\n##?\s*(二、|合规定稿|三版|最终|3\s*版|定稿)/);
+      if (idx > 0) {
+        return { tableMd: text.slice(0, idx).trim(), scriptsMd: text.slice(idx).trim() };
+      }
+      const idx2 = text.search(/\n###?\s*【?定稿\s*A/);
+      if (idx2 > 0) {
+        return { tableMd: text.slice(0, idx2).trim(), scriptsMd: text.slice(idx2).trim() };
+      }
+      return { tableMd: text, scriptsMd: text };
+    }
+
+    /* 1. 英雄区 */
+    $("#heroStage").innerHTML = `
+      <h1>${esc(P.title)}</h1>
+      <p class="hero-sub">${esc(P.subtitle)}</p>
+      <div class="hero-cta-row">
+        <a class="cta-primary" href="${esc(P.githubUrl)}" target="_blank" rel="noopener">GitHub 查看完整工作流源码与数据 ↗</a>
+        <span class="cta-note">${esc(P.liveApiNote)}</span>
+      </div>
+      <div class="metrics-grid">
+        ${P.heroMetrics.map(m => `
+          <div class="metric-card">
+            <div class="mlab">${esc(m.label)}</div>
+            <div class="mval">${esc(m.value)}</div>
+            <div class="mdelta">${esc(m.delta)}</div>
+            <div class="msub">${esc(m.sub)}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    /* 2. 架构图 + 灯箱 */
+    const lb = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
+    $("#archImg").src = P.archImage.src;
+    $("#archCap").textContent = P.archImage.caption;
+    const openArchLb = () => {
+      lbImg.src = P.archImage.src;
+      lbImg.alt = P.archImage.title;
+      lbCap.textContent = P.archImage.title + " — " + P.archImage.caption;
+      lb.classList.add("on");
+      lb.setAttribute("aria-hidden", "false");
+    };
+    $("#archCard").onclick = openArchLb;
+    $("#archCard").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openArchLb(); } };
+    const closeLb = () => { lb.classList.remove("on"); lb.setAttribute("aria-hidden", "true"); };
+    lb.onclick = closeLb;
+
+    /* One-Pager PRD 站内抽屉 */
+    const prdDrawer = $("#prdDrawer"), drawerBody = $("#drawerBody");
+    $("#drawerGhLink").href = P.onePagerPrdUrl;
+    $("#prdGhInline").href = P.onePagerPrdUrl;
+    const openPrdDrawer = () => {
+      if (!drawerBody.dataset.ready) {
+        drawerBody.innerHTML = renderMarkdown(P.onePagerPrdMd);
+        drawerBody.dataset.ready = "1";
+      }
+      prdDrawer.classList.add("on");
+      prdDrawer.setAttribute("aria-hidden", "false");
+    };
+    const closePrdDrawer = () => {
+      prdDrawer.classList.remove("on");
+      prdDrawer.setAttribute("aria-hidden", "true");
+    };
+    $("#openPrdDrawerBtn").onclick = openPrdDrawer;
+    $("#openPrdDrawerBtn2").onclick = openPrdDrawer;
+    $("#drawerClose").onclick = closePrdDrawer;
+    prdDrawer.addEventListener("click", e => { if (e.target === prdDrawer) closePrdDrawer(); });
+    addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (prdDrawer.classList.contains("on")) closePrdDrawer();
+        else if (lb.classList.contains("on")) closeLb();
+      }
+    });
+
+    /* 3. 免 Key 交互式 7 节点工作流演示台 */
+    let curIdx = 0, curTab = "table", animTimers = [];
+    $("#wfApiNote").textContent = P.liveApiNote;
+
+    $("#wfNodes").innerHTML = P.workflowNodes.map((n, i) => `
+      <div class="wf-node done" data-node="${i}" title="${esc(n.desc)}">
+        <span class="ntag">${esc(n.tag)}</span>
+        <span class="nname">${esc(n.name)}</span>
+        <span class="ntech">${esc(n.tech)}</span>
+      </div>
+    `).join("");
+
+    $("#wfPicker").innerHTML = P.demoProducts.map((p, i) => `
+      <button type="button" class="${i === 0 ? "on" : ""}" data-pi="${i}">${esc(p.name)}</button>
+    `).join("");
+
+    function renderProductMeta(idx) {
+      const p = P.demoProducts[idx];
+      $("#wfInputMeta").innerHTML = `
+        <div><b>商品名称：</b>${esc(p.name)} &nbsp;｜&nbsp; <b>商品类目：</b>${esc(p.category)}</div>
+        <div><b>原始卖点：</b>${esc(p.sellingPoints)}</div>
+        <div><b>目标人群：</b>${esc(p.audience)}</div>
+      `;
+    }
+
+    function renderProductOutput(idx) {
+      const p = P.demoProducts[idx], r = p.result;
+      const isOk = (r.residual_count || 0) === 0;
+      $("#wfStatusRow").innerHTML = `
+        <div class="wf-stat-pill">Node 3 初稿硬规则拦截：<span>${esc(r.initial_hit_count)} 处</span></div>
+        <div class="wf-stat-pill ${isOk ? "ok" : "warn"}">Node 5 二次硬复检：<span>${esc(r.recheck_status)}</span></div>
+      `;
+      const parts = splitComplianceScripts(r.compliance_and_scripts);
+      let md = "";
+      if (curTab === "table") md = parts.tableMd;
+      else if (curTab === "scripts") md = parts.scriptsMd;
+      else md = r.rubric_evaluation;
+      $("#wfOutputBox").innerHTML = renderMarkdown(md);
+    }
+
+    function runWorkflowAnimation(idx) {
+      animTimers.forEach(clearTimeout);
+      animTimers = [];
+      const nodes = [...$("#wfNodes").querySelectorAll(".wf-node")];
+      const runBtn = $("#wfRunBtn");
+      renderProductMeta(idx);
+      if (reduced) {
+        nodes.forEach(n => { n.classList.remove("active"); n.classList.add("done"); });
+        renderProductOutput(idx);
+        return;
+      }
+      runBtn.disabled = true;
+      runBtn.textContent = "⏳ 7 节点执行中…";
+      nodes.forEach(n => n.classList.remove("active", "done"));
+      nodes.forEach((n, i) => {
+        animTimers.push(setTimeout(() => {
+          if (i > 0) {
+            nodes[i - 1].classList.remove("active");
+            nodes[i - 1].classList.add("done");
+          }
+          n.classList.add("active");
+        }, i * 180));
+      });
+      animTimers.push(setTimeout(() => {
+        nodes[nodes.length - 1].classList.remove("active");
+        nodes[nodes.length - 1].classList.add("done");
+        renderProductOutput(idx);
+        runBtn.disabled = false;
+        runBtn.textContent = "▶ 重新运行 7 节点工作流";
+      }, nodes.length * 180 + 80));
+    }
+
+    $("#wfPicker").querySelectorAll("button").forEach(b => {
+      b.onclick = () => {
+        curIdx = +b.dataset.pi;
+        $("#wfPicker").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+        renderProductMeta(curIdx);
+        renderProductOutput(curIdx);
+      };
+    });
+    $("#wfRunBtn").onclick = () => runWorkflowAnimation(curIdx);
+    $("#wfOutTabs").querySelectorAll("button").forEach(b => {
+      b.onclick = () => {
+        curTab = b.dataset.tab;
+        $("#wfOutTabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+        renderProductOutput(curIdx);
+      };
+    });
+    renderProductMeta(0);
+    renderProductOutput(0);
+
+    /* 4. 回归、人机对齐、风格胜出、ROI 表格 */
+    $("#regTable").innerHTML = `
+      <thead><tr><th>核心客观指标（15 商品 / 45 篇文案）</th><th>V1.1 基线</th><th>V2.0 优化版</th><th>变化幅度</th></tr></thead>
+      <tbody>${P.regressionTable.map(r => `<tr><td><b>${esc(r.metric)}</b></td><td>${esc(r.v11)}</td><td><b>${esc(r.v20)}</b></td><td>${esc(r.delta)}</td></tr>`).join("")}</tbody>
+    `;
+    $("#alignTable").innerHTML = `
+      <thead><tr><th>盲评样本</th><th>人工盲评</th><th>Qwen4-Max</th><th>分差 ≤ 1</th></tr></thead>
+      <tbody>${P.alignmentTable.map(r => `<tr><td><b>${esc(r.sample)}</b></td><td>${esc(r.human)}</td><td>${esc(r.llm)}</td><td><b>${esc(r.hit)}</b></td></tr>`).join("")}</tbody>
+    `;
+    $("#styleTable").innerHTML = `
+      <thead><tr><th>文案风格路线</th><th>胜出</th><th>典型适配品类</th></tr></thead>
+      <tbody>${P.styleWinRates.map(r => `<tr><td><b>${esc(r.style)}</b></td><td><b>${esc(r.wins)}</b> (${esc(r.share)})</td><td>${esc(r.fit)}</td></tr>`).join("")}</tbody>
+    `;
+    $("#roiTable").innerHTML = `
+      <thead><tr><th>评估维度</th><th>传统纯人工</th><th>本系统（Dify 7 节点 + 人工终审）</th><th>对比变化</th></tr></thead>
+      <tbody>${P.roiTable.map(r => `<tr><td><b>${esc(r.dim)}</b></td><td>${esc(r.trad)}</td><td>${esc(r.sys)}</td><td><b>${esc(r.change)}</b></td></tr>`).join("")}</tbody>
+    `;
+
+    /* 5. PRD / 完整复盘阅读区 */
+    function renderPRD(mode) {
+      $("#prdWrap").innerHTML = P.prdSections.map(s => `
+        <article class="prd-sec" id="${esc(s.id)}">
+          <h3>${esc(s.title)}</h3>
+          ${mode === "quick" ? `<p>${mdInline(s.quick)}</p>` : renderMarkdown(s.full.join("\n"))}
+        </article>
+      `).join("");
+    }
+    $("#prdSeg").querySelectorAll("button").forEach(b => {
+      b.onclick = () => {
+        $("#prdSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+        renderPRD(b.dataset.prd);
+      };
+    });
+    renderPRD("quick");
+
+    /* 6. 迭代复盘翻转卡墙 */
+    $("#bcGrid").innerHTML = P.badCases.map(c => `
+      <div class="flip-card" role="button" tabindex="0" aria-label="点击翻转查看 ${esc(c.code)} 复盘">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="bc-code"><span>${esc(c.code)}</span><span>${esc(c.stage)}</span></div>
+            <h3>${esc(c.title)}</h3>
+            <p>${esc(c.front)}</p>
+            <div class="flip-tip">点击翻转查看根因与解法 ↻</div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="bc-code"><span>${esc(c.code)} · 根因与解法</span><span>↻ 返回</span></div>
+            <p>${esc(c.back)}</p>
+          </div>
+        </div>
+      </div>
+    `).join("");
+    $("#bcGrid").querySelectorAll(".flip-card").forEach(card => {
+      const toggle = () => card.classList.toggle("flipped");
+      card.onclick = toggle;
+      card.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
+    });
+  </script>
+</body>
+</html>

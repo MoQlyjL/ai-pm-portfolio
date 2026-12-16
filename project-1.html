@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>项目一 · 电商售后智能客服与高危拦截 Agent 中台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C2342'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23D6F04F'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/project.css">
+</head>
+<body>
+  <header class="pnav">
+    <div class="pnav-in">
+      <a class="pbrand" href="index.html">
+        <span class="back-arrow">←</span>
+        <span>返回 3D 工作室</span>
+      </a>
+      <nav class="pnav-links" aria-label="页面目录">
+        <a href="#timeline">演进路线</a>
+        <a href="#evidence">实测证据</a>
+        <a href="#lab">交互实验</a>
+        <a href="#prd">完整 PRD</a>
+        <a href="#badcases">Bad Case 复盘</a>
+      </nav>
+      <div class="pnav-right">
+        <div class="proj-switch" aria-label="切换项目">
+          <a href="project-1.html" class="cur">项目一</a>
+          <a href="project-2.html">项目二</a>
+          <a href="project-3.html">项目三</a>
+        </div>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色模式">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 首屏英雄区 -->
+    <section class="hero-stage" id="heroStage"></section>
+
+    <!-- 版本演进时间轴（三期全点亮） -->
+    <section class="block" id="timeline">
+      <div class="sec-head">
+        <div>
+          <h2>三期版本演进路线</h2>
+          <p>从单步风控路由评测，到 RAG 政策防幻觉与动态截断降本，再到多步 ReAct Agent 与代码层硬护栏审批闭环，三期均已公网部署。</p>
+        </div>
+      </div>
+      <div class="timeline-grid" id="timelineGrid"></div>
+    </section>
+
+    <!-- 真实大模型 API 实测证据图画廊 -->
+    <section class="block" id="evidence">
+      <div class="sec-head">
+        <div>
+          <h2>真实大模型 API 实测证据图</h2>
+          <p>所有指标均基于真实调用大模型 API 跑出的盲测记录与 ReAct 轨迹截图，点击任意图片可放大核验细节。</p>
+        </div>
+      </div>
+      <div class="ev-grid" id="evidenceGrid"></div>
+    </section>
+
+    <!-- 页内轻量交互体验区 -->
+    <section class="block" id="lab">
+      <div class="sec-head">
+        <div>
+          <h2>页内轻量交互体验台</h2>
+          <p>亲手拖动风控阈值 T 与切换动态上下文，直观观察 Precision / Recall 权衡与“文本平和但业务高危”的拦截变化。</p>
+        </div>
+        <div class="seg" id="modeSeg" role="tablist" aria-label="运行模式切换">
+          <button type="button" class="on" data-mode="offline">离线回放（默认）</button>
+          <button type="button" data-mode="live">真实模型模式（代理）</button>
+        </div>
+      </div>
+
+      <div class="mode-banner" id="liveBanner">
+        <b>真实模型模式安全架构（已规划）：</b>为避免前端暴露 API Key，上线部署至 Vercel / Cloudflare Workers 后通过后端代理函数 <code>/api/proxy</code> 转发请求，环境变量藏 Key + 按 IP 限流（10 次/天）+ 月度消费上限兜底。当前页内体验默认使用真实跑出的离线回放数据，也可点击顶部按钮直接进入公网实机中台。
+      </div>
+
+      <div class="lab-grid">
+        <!-- 阈值 T 滑动实验台 -->
+        <div class="lab-panel">
+          <h3>阈值 T 滑动实验台（30 条全新盲测集）</h3>
+          <p class="lab-desc">模型只输出 0~1 连续风险分，PM 通过阈值 T 动态调控业务权衡：大促期下调保召回，日常回调控人效。</p>
+          <div class="slider-row">
+            <input type="range" id="tSlider" min="0.10" max="0.90" step="0.05" value="0.55" aria-label="风控阈值 T">
+            <span class="t-val" id="tVal">T = 0.55</span>
+          </div>
+          <div class="presets" id="tPresets">
+            <button type="button" data-t="0.45">大促保召回 (0.45)</button>
+            <button type="button" data-t="0.55" class="on">定版缓冲带 (0.55)</button>
+            <button type="button" data-t="0.70">日常激进人效 (0.70)</button>
+          </div>
+          <div class="kpi-strip" id="kpiStrip"></div>
+          <div class="case-mini-list" id="caseMiniList"></div>
+        </div>
+
+        <!-- Context Engineering 开关实验 -->
+        <div class="lab-panel">
+          <h3>Context Engineering 动态上下文对比</h3>
+          <p class="lab-desc">同一句礼貌平和的查快递文案，注入订单业务上下文前后，模型风险分与路由动作截然不同。</p>
+          <div class="ctx-quote" id="ctxQuote"></div>
+          <div class="ctx-toggle-row">
+            <span>动态业务上下文</span>
+            <div class="seg" id="ctxSeg">
+              <button type="button" data-ctx="off">关闭（纯文本）</button>
+              <button type="button" class="on" data-ctx="on">开启（注入 VIP/金额/滞留）</button>
+            </div>
+          </div>
+          <div class="ctx-result" id="ctxResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRD 阅读区 (#prd 锚点) -->
+    <section class="block" id="prd">
+      <div class="sec-head">
+        <div>
+          <h2>产品需求文档（PRD · V1.0 至 V3.0 定稿版）</h2>
+          <p>直接同步自定稿源文件，支持「3 分钟速读」与「完整版」一键切换。</p>
+        </div>
+        <div class="seg" id="prdSeg">
+          <button type="button" class="on" data-prd="quick">3 分钟速读</button>
+          <button type="button" data-prd="full">完整版 PRD</button>
+        </div>
+      </div>
+      <div class="prd-wrap" id="prdWrap"></div>
+    </section>
+
+    <!-- Bad Case 复盘翻转卡墙 -->
+    <section class="block" id="badcases">
+      <div class="sec-head">
+        <div>
+          <h2>Bad Case 复盘翻转卡墙</h2>
+          <p>6 个贯穿 V1.0 到 V3.0 的真实踩坑与边界案例，点击任意卡片翻转查看根因分析与系统解法。</p>
+        </div>
+      </div>
+      <div class="bc-grid" id="bcGrid"></div>
+    </section>
+
+    <footer class="pfoot">
+      <a href="index.html">← 返回 3D 小房间工作室</a>
+      <a href="project-2.html">下一个项目：短视频广告文案生成与合规评测系统 →</a>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div>
+      <img id="lbImg" alt="">
+      <p id="lbCap"></p>
+    </div>
+  </div>
+
+  <script src="data/project1-data.js"></script>
+  <script>
+    "use strict";
+    const P = window.PROJECT1;
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const mdInline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>");
+
+    /* 深色模式 */
+    (() => {
+      const btn = $("#themeBtn");
+      const saved = localStorage.getItem("pm-proj-dark") === "1";
+      const apply = on => {
+        document.body.classList.toggle("dark", on);
+        btn.textContent = on ? "☀" : "☾";
+        localStorage.setItem("pm-proj-dark", on ? "1" : "0");
+      };
+      apply(saved);
+      btn.onclick = () => apply(!document.body.classList.contains("dark"));
+    })();
+
+    /* 1. 英雄区 */
+    $("#heroStage").innerHTML = `
+      <h1>${esc(P.title)}</h1>
+      <p class="hero-sub">${esc(P.subtitle)}</p>
+      <div class="hero-cta-row">
+        <a class="cta-primary" href="${esc(P.liveDemoUrl)}" target="_blank" rel="noopener">🚀 在线实机体验 V3.0 Agent 中台 ↗</a>
+        <span class="cta-note">GitHub Pages 公网部署 · 零后端依赖 · 免 API Key 直接演示</span>
+      </div>
+      <div class="metrics-grid">
+        ${P.heroMetrics.map(m => `
+          <div class="metric-card">
+            <div class="mlab">${esc(m.label)}</div>
+            <div class="mval">${esc(m.value)}</div>
+            <div class="mdelta">${esc(m.delta)}</div>
+            <div class="msub">${esc(m.sub)}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    /* 2. 三期时间轴 */
+    $("#timelineGrid").innerHTML = P.timeline.map(t => `
+      <article class="tl-card">
+        <div class="tl-top">
+          <span class="tl-ver">${esc(t.ver)}</span>
+          <span class="tl-ok">${esc(t.badge)}</span>
+        </div>
+        <h3>${esc(t.name)}</h3>
+        <p class="tl-pain">${esc(t.pain)}</p>
+        <ul>${t.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+        <div class="tl-res">${esc(t.result)}</div>
+        <a class="tl-link" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.btnLabel)}</a>
+      </article>
+    `).join("");
+
+    /* 3. 实测证据图画廊 + 灯箱 */
+    const lb = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
+    $("#evidenceGrid").innerHTML = P.evidence.map((e, i) => `
+      <article class="ev-card${i === 0 ? " wide" : ""}" data-ev="${i}">
+        <div class="ev-img-wrap">
+          <img loading="lazy" src="${esc(e.src)}" alt="${esc(e.title)}">
+        </div>
+        <div class="ev-body">
+          <div class="ev-stage">${esc(e.stage)}</div>
+          <h3>${esc(e.title)}</h3>
+          <p>${esc(e.caption)}</p>
+        </div>
+      </article>
+    `).join("");
+    $("#evidenceGrid").querySelectorAll(".ev-card").forEach(el => {
+      el.onclick = () => {
+        const e = P.evidence[+el.dataset.ev];
+        lbImg.src = e.src;
+        lbImg.alt = e.title;
+        lbCap.textContent = e.title + " — " + e.caption;
+        lb.classList.add("on");
+        lb.setAttribute("aria-hidden", "false");
+      };
+    });
+    const closeLb = () => { lb.classList.remove("on"); lb.setAttribute("aria-hidden", "true"); };
+    lb.onclick = closeLb;
+    addEventListener("keydown", e => { if (e.key === "Escape" && lb.classList.contains("on")) closeLb(); });
+
+    /* 4. 页内交互实验台：运行模式切换 */
+    $("#modeSeg").querySelectorAll("button").forEach(b => {
+      b.onclick = () => {
+        $("#modeSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+        $("#liveBanner").classList.toggle("show", b.dataset.mode === "live");
+      };
+    });
+
+    /* 4A. 阈值 T 滑动实验台 */
+    const slider = $("#tSlider"), tVal = $("#tVal"), kpiStrip = $("#kpiStrip"), caseList = $("#caseMiniList");
+    function renderThreshold(T) {
+      tVal.textContent = "T = " + T.toFixed(2);
+      let tp = 0, fp = 0, fn = 0, tn = 0;
+      const rows = P.blindCases.map(c => {
+        const pred = c.score >= T ? 1 : 0;
+        if (pred === 1 && c.label === 1) tp++;
+        else if (pred === 1 && c.label === 0) fp++;
+        else if (pred === 0 && c.label === 1) fn++;
+        else tn++;
+        let stCls = "hit", stTxt = pred ? "命中高危" : "放行常规";
+        if (pred === 1 && c.label === 0) { stCls = "fp"; stTxt = "误拦 FP"; }
+        if (pred === 0 && c.label === 1) { stCls = "fn"; stTxt = "漏拦 FN"; }
+        return `<div class="case-row"><span class="cid">${esc(c.id)}</span><span class="ctxt" title="${esc(c.text)}">${esc(c.text)}</span><span class="csc">${c.score.toFixed(2)}</span><span class="cst ${stCls}">${stTxt}</span></div>`;
+      }).join("");
+      const prec = tp + fp ? (tp / (tp + fp) * 100) : 100;
+      const rec = tp + fn ? (tp / (tp + fn) * 100) : 100;
+      const f1 = (prec + rec) ? (2 * prec * rec / (prec + rec)) : 0;
+      const autoRate = ((tn + fn) / P.blindCases.length * 100);
+      kpiStrip.innerHTML = `
+        <div class="kpi-box"><b>${prec.toFixed(1)}%</b><small>高危 Precision (FP:${fp})</small></div>
+        <div class="kpi-box"><b>${rec.toFixed(1)}%</b><small>高危 Recall (FN:${fn})</small></div>
+        <div class="kpi-box"><b>${f1.toFixed(1)}%</b><small>高危 F1</small></div>
+        <div class="kpi-box"><b>${autoRate.toFixed(1)}%</b><small>释放非高危占比</small></div>
+      `;
+      caseList.innerHTML = rows;
+      $("#tPresets").querySelectorAll("button").forEach(b => b.classList.toggle("on", Math.abs(+b.dataset.t - T) < 0.001));
+    }
+    slider.oninput = () => renderThreshold(+slider.value);
+    $("#tPresets").querySelectorAll("button").forEach(b => {
+      b.onclick = () => { slider.value = b.dataset.t; renderThreshold(+b.dataset.t); };
+    });
+    renderThreshold(0.55);
+
+    /* 4B. Context Engineering 开关实验 */
+    $("#ctxQuote").textContent = "用户原话：「" + P.contextDemo.userText + "」";
+    function renderContext(mode) {
+      const d = P.contextDemo[mode];
+      $("#ctxResult").innerHTML = `
+        <div class="ctx-score-bar">
+          <span>${esc(d.label)}</span>
+          <span class="sc ${d.level}">风险分 ${d.score.toFixed(2)}</span>
+        </div>
+        <div class="ctx-meta"><b>订单上下文：</b>${esc(d.profile)}</div>
+        <div class="ctx-action ${d.level}">${esc(d.action)}</div>
+        <div class="ctx-meta"><b>CoT 推理：</b>${esc(d.reasoning)}</div>
+        <div class="ctx-meta"><b>系统响应：</b>${esc(d.reply)}</div>
+      `;
+    }
+    $("#ctxSeg").querySelectorAll("button").forEach(b => {
+      b.onclick = () => {
+        $("#ctxSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+        renderContext(b.dataset.ctx);
+      };
+    });
+    renderContext("on");
+
+    /* 5. PRD 阅读区（3 分钟速读 / 完整版） */
+    function renderFullLines(lines) {
+      let html = "", inUl = false, inOl = false;
+      const closeList = () => { if (inUl) { html += "</ul>"; inUl = false; } if (inOl) { html += "</ol>"; inOl = false; } };
+      lines.forEach(line => {
+        if (line.startsWith("### ")) { closeList(); html += `<h4>${esc(line.slice(4))}</h4>`; }
+        else if (line.startsWith("- ")) { if (inOl) closeList(); if (!inUl) { html += "<ul>"; inUl = true; } html += `<li>${mdInline(line.slice(2))}</li>`; }
+        else if (/^\d+\.\s/.test(line)) { if (inUl) closeList(); if (!inOl) { html += "<ol>"; inOl = true; } html += `<li>${mdInline(line.replace(/^\d+\.\s/, ""))}</li>`; }
+        else { closeList(); html += `<p>${mdInline(line)}</p>`; }
+      });
+      closeList();
+      return html;
+    }
+    function renderPRD(mode) {
+      $("#prdWrap").innerHTML = P.prdSections.map(s => `
+        <article class="prd-sec" id="${esc(s.id)}">
+          <h3>${esc(s.title)}</h3>
+          ${mode === "quick" ? `<p>${mdInline(s.quick)}</p>` : renderFullLines(s.full)}
+        </article>
+      `).join("");
+    }
+    $("#prdSeg").querySelectorAll("button").forEach(b => {
+      b.onclick = () => {
+        $("#prdSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+        renderPRD(b.dataset.prd);
+      };
+    });
+    renderPRD("quick");
+
+    /* 6. Bad Case 复盘翻转卡墙 */
+    $("#bcGrid").innerHTML = P.badCases.map(c => `
+      <div class="flip-card" role="button" tabindex="0" aria-label="点击翻转查看 ${esc(c.code)} 复盘">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="bc-code"><span>${esc(c.code)}</span><span>${esc(c.stage)}</span></div>
+            <h3>${esc(c.title)}</h3>
+            <p>${esc(c.front)}</p>
+            <div class="flip-tip">点击翻转查看根因与解法 ↻</div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="bc-code"><span>${esc(c.code)} · 根因与解法</span><span>↻ 返回</span></div>
+            <p>${esc(c.back)}</p>
+          </div>
+        </div>
+      </div>
+    `).join("");
+    $("#bcGrid").querySelectorAll(".flip-card").forEach(card => {
+      const toggle = () => card.classList.toggle("flipped");
+      card.onclick = toggle;
+      card.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
+    });
+  </script>
+</body>
+</html>

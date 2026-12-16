@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>项目三 · 飞书多维表格 AI vs WPS 灵犀单场景实测压测竞品拆解</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C2342'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23D6F04F'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/project.css">
+</head>
+<body>
+  <header class="pnav">
+    <div class="pnav-in">
+      <a class="pbrand" href="index.html">
+        <span class="back-arrow">←</span>
+        <span>返回 3D 工作室</span>
+      </a>
+      <nav class="pnav-links" aria-label="页面目录">
+        <a href="#summary">核心对比</a>
+        <a href="#evidence">实测截图</a>
+        <a href="#benchmark">20 条压测</a>
+        <a href="#business">商业与建议</a>
+        <a href="#prd">完整报告</a>
+      </nav>
+      <div class="pnav-right">
+        <div class="proj-switch" aria-label="切换项目">
+          <a href="project-1.html">项目一</a>
+          <a href="project-2.html">项目二</a>
+          <a href="project-3.html" class="cur">项目三</a>
+        </div>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色模式">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. 首屏英雄区 -->
+    <section class="hero-stage" id="heroStage"></section>
+
+    <!-- 2. 执行摘要与核心能力量化对比 -->
+    <section class="block" id="summary">
+      <div class="sec-head">
+        <div>
+          <h2>执行摘要与 80 格同题量化成绩单</h2>
+          <p>同一批 20 条跨陷阱电商评价 × 4 个结构化提取列（情绪倾向、核心痛点、涉及金额、是否高危投诉），严格同口径盲测对比。</p>
+        </div>
+      </div>
+
+      <div class="sub-card" style="margin-bottom:18px">
+        <h3>五维执行摘要对比</h3>
+        <div class="table-wrap"><table class="data-table" id="execTable"></table></div>
+      </div>
+
+      <div class="sub-card">
+        <h3>20 行 / 80 单元格核心能力量化对比</h3>
+        <div class="table-wrap"><table class="data-table" id="quantTable"></table></div>
+      </div>
+    </section>
+
+    <!-- 3. 3 张核心真实实测对比截图 -->
+    <section class="block" id="evidence">
+      <div class="sec-head">
+        <div>
+          <h2>3 张核心实测对比截图（点击放大核验）</h2>
+          <p>聚焦最高信息密度证据：WPS 灵犀总结区事后解释幻觉与算数错误实锤图、飞书多维表格 20 行实测全景图，以及飞书 AI 字段配置防呆面板。</p>
+        </div>
+      </div>
+      <div class="ev-grid" id="evidenceGrid"></div>
+    </section>
+
+    <!-- 4. 20 条同题压测结果互动对照视图 -->
+    <section class="block" id="benchmark">
+      <div class="sec-head">
+        <div>
+          <h2>20 条同题压测结果互动对照视图</h2>
+          <p>按 5 类陷阱一键筛选查看每条脏数据原文及飞书多维表格 AI vs WPS 灵犀的真实实测表现，也可一键聚焦差异与翻车样本。</p>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <div class="trap-bar">
+          <div class="wf-picker" id="trapFilter" role="tablist" aria-label="按陷阱类别筛选"></div>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;cursor:pointer">
+            <input type="checkbox" id="onlyDiffChk" style="accent-color:var(--accent);width:16px;height:16px">
+            只看差异 / 翻车样本
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="benchTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 商业化定位对比 & 2 条可落地产品改进建议 -->
+    <section class="block" id="business">
+      <div class="sec-head">
+        <div>
+          <h2>商业化定位对比与 2 条可落地改进建议</h2>
+          <p>从目标客群、定价模式与核心护城河拆解差异，并基于真实压测暴露的问题给出可直接落地的产品优化方案。</p>
+        </div>
+      </div>
+
+      <div class="sub-card" style="margin-bottom:18px">
+        <h3>商业化定价模式与护城河对比</h3>
+        <div class="table-wrap"><table class="data-table" id="bizTable"></table></div>
+      </div>
+
+      <div class="imp-grid" id="impGrid"></div>
+    </section>
+
+    <!-- 6. 完整报告阅读区 (#prd 锚点) -->
+    <section class="block" id="prd">
+      <div class="sec-head">
+        <div>
+          <h2>完整竞品拆解报告（支持速读 / 完整切换）</h2>
+          <p>100% 同步自定稿实测拆解报告，所有评测集 CSV 与实测原图均已开源至 GitHub 仓库。</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <a class="prd-nav-btn" id="ghReportLink" href="#" target="_blank" rel="noopener" style="text-decoration:none">GitHub 原文与数据集 ↗</a>
+          <div class="seg" id="prdSeg">
+            <button type="button" class="on" data-prd="quick">3 分钟速读</button>
+            <button type="button" data-prd="full">完整版拆解</button>
+          </div>
+        </div>
+      </div>
+      <div class="prd-wrap" id="prdWrap"></div>
+    </section>
+
+    <footer class="pfoot">
+      <a href="project-2.html">← 上一个项目：短视频广告文案生成与合规评测系统</a>
+      <a href="index.html">返回 3D 小房间工作室 →</a>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div>
+      <img id="lbImg" alt="">
+      <p id="lbCap"></p>
+    </div>
+  </div>
+
+  <script src="data/project3-data.js"></script>
+  <script>
+    "use strict";
+    const P = window.PROJECT3;
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const mdInline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>");
+
+    /* 深色模式 */
+    (() => {
+      const btn = $("#themeBtn");
+      const apply = on => {
+        document.body.classList.toggle("dark", on);
+        btn.textContent = on ? "☀" : "☾";
+        localStorage.setItem("pm-proj-dark", on ? "1" : "0");
+      };
+      apply(localStorage.getItem("pm-proj-dark") === "1");
+      btn.onclick = () => apply(!document.body.classList.contains("dark"));
+    })();
+
+    /* 1. 英雄区 */
+    $("#ghReportLink").href = P.githubUrl;
+    $("#heroStage").innerHTML = `
+      <h1>${esc(P.title)}</h1>
+      <p class="hero-sub">${esc(P.subtitle)}</p>
+      <div class="hero-cta-row">
+        <a class="cta-primary" href="${esc(P.githubUrl)}" target="_blank" rel="noopener">GitHub 查看完整报告、20 条评测集与原图 ↗</a>
+        <span class="cta-note">2026 年最新版同口径实测 · 飞书（MiniMax-M3）vs WPS 灵犀 AI 表格</span>
+      </div>
+      <div class="metrics-grid">
+        ${P.heroMetrics.map(m => `
+          <div class="metric-card">
+            <div class="mlab">${esc(m.label)}</div>
+            <div class="mval">${esc(m.value)}</div>
+            <div class="mdelta">${esc(m.delta)}</div>
+            <div class="msub">${esc(m.sub)}</div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="takeaway-box">
+        <div><b>一句话选型结论：</b></div>
+        ${P.oneLineTakeaway.map(t => `<div>• ${esc(t)}</div>`).join("")}
+      </div>
+    `;
+
+    /* 2. 执行摘要 & 量化对比表 */
+    $("#execTable").innerHTML = `
+      <thead><tr><th>评估维度</th><th>飞书多维表格 AI（MiniMax-M3）</th><th>WPS 灵犀 · AI 表格</th><th>阶段性胜出</th></tr></thead>
+      <tbody>${P.execSummaryTable.map(r => `<tr><td><b>${esc(r.dim)}</b></td><td>${esc(r.feishu)}</td><td>${esc(r.wps)}</td><td><b>${esc(r.winner)}</b></td></tr>`).join("")}</tbody>
+    `;
+    $("#quantTable").innerHTML = `
+      <thead><tr><th>评测维度</th><th>飞书多维表格 AI</th><th>WPS 灵犀 AI 表格</th><th>关键差异归因</th></tr></thead>
+      <tbody>${P.quantTable.map(r => `<tr><td><b>${esc(r.dim)}</b></td><td>${esc(r.feishu)}</td><td>${esc(r.wps)}</td><td>${esc(r.reason)}</td></tr>`).join("")}</tbody>
+    `;
+
+    /* 3. 3 张核心实测截图画廊 + 灯箱 */
+    const lb = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
+    $("#evidenceGrid").innerHTML = P.screenshots.map((s, i) => `
+      <article class="ev-card${s.highlight ? " featured-ev" : ""}${i === 2 ? " wide" : ""}" data-ev="${i}">
+        <div class="ev-img-wrap">
+          <img loading="lazy" src="${esc(s.src)}" alt="${esc(s.title)}">
+        </div>
+        <div class="ev-body">
+          <div class="ev-badge-row">
+            <span class="ev-stage">${esc(s.badge)}</span>
+            ${s.highlight ? `<span class="ev-hl-pill">重点实测证据 · 点击放大</span>` : ""}
+          </div>
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.caption)}</p>
+        </div>
+      </article>
+    `).join("");
+    $("#evidenceGrid").querySelectorAll(".ev-card").forEach(el => {
+      el.onclick = () => {
+        const s = P.screenshots[+el.dataset.ev];
+        lbImg.src = s.src;
+        lbImg.alt = s.title;
+        lbCap.textContent = s.title + " — " + s.caption;
+        lb.classList.add("on");
+        lb.setAttribute("aria-hidden", "false");
+      };
+    });
+    const closeLb = () => { lb.classList.remove("on"); lb.setAttribute("aria-hidden", "true"); };
+    lb.onclick = closeLb;
+    addEventListener("keydown", e => { if (e.key === "Escape" && lb.classList.contains("on")) closeLb(); });
+
+    /* 4. 20 条同题压测互动对照视图 */
+    let curTrap = "all", onlyDiff = false;
+    $("#trapFilter").innerHTML = P.trapCategories.map((c, i) => `
+      <button type="button" class="${i === 0 ? "on" : ""}" data-trap="${esc(c.key)}">${esc(c.label)}</button>
+    `).join("");
+
+    function renderBench() {
+      const list = P.testCases.filter(c => {
+        if (curTrap !== "all" && c.group !== curTrap) return false;
+        if (onlyDiff && c.flag === "ok") return false;
+        return true;
+      });
+      const flagLabel = f => f === "warn" ? "翻车 / 幻觉" : f === "diff" ? "关键差异" : "两家均通过";
+      $("#benchTable").innerHTML = `
+        <thead>
+          <tr>
+            <th>编号 / 类目</th>
+            <th>预设陷阱与用户评价原文</th>
+            <th>飞书多维表格 AI</th>
+            <th>WPS 灵犀 AI 表格</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.length ? list.map(c => `
+            <tr>
+              <td style="white-space:nowrap"><b>${esc(c.id)}</b><br><small style="color:var(--muted)">${esc(c.cat)}</small></td>
+              <td style="min-width:220px"><div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px">${esc(c.trap)}</div><div>${esc(c.text)}</div></td>
+              <td style="min-width:170px">${esc(c.feishu)}</td>
+              <td style="min-width:170px">${esc(c.wps)}</td>
+              <td><span class="flag-pill ${esc(c.flag)}">${flagLabel(c.flag)}</span></td>
+            </tr>
+          `).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">当前筛选条件下无差异或翻车样本（两家均 100% 通过）</td></tr>`}
+        </tbody>
+      `;
+    }
+    $("#trapFilter").querySelectorAll("button").forEach(b => {
+      b.onclick = () => {
+        curTrap = b.dataset.trap;
+        $("#trapFilter").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+        renderBench();
+      };
+    });
+    $("#onlyDiffChk").onchange = e => { onlyDiff = e.target.checked; renderBench(); };
+    renderBench();
+
+    /* 5. 商业化对比表 & 2 条改进建议 */
+    $("#bizTable").innerHTML = `
+      <thead><tr><th>对比维度</th><th>飞书多维表格 AI</th><th>WPS AI（灵犀）</th></tr></thead>
+      <tbody>${P.businessTable.map(r => `<tr><td style="white-space:nowrap"><b>${esc(r.dim)}</b></td><td>${esc(r.feishu)}</td><td>${esc(r.wps)}</td></tr>`).join("")}</tbody>
+    `;
+    $("#impGrid").innerHTML = P.improvements.map(it => `
+      <article class="imp-card">
+        <span class="imp-tag">${esc(it.target)}</span>
+        <h3>${esc(it.title)}</h3>
+        <p class="imp-prob"><b>暴露的问题：</b>${esc(it.problem)}</p>
+        <ol>${it.actions.map(a => `<li>${esc(a)}</li>`).join("")}</ol>
+      </article>
+    `).join("");
+
+    /* 6. 完整报告速读 / 完整切换 */
+    function renderFullLines(lines) {
+      let html = "", inUl = false, inOl = false;
+      const closeList = () => { if (inUl) { html += "</ul>"; inUl = false; } if (inOl) { html += "</ol>"; inOl = false; } };
+      lines.forEach(line => {
+        if (line.startsWith("### ")) { closeList(); html += `<h4>${esc(line.slice(4))}</h4>`; }
+        else if (line.startsWith("- ")) { if (inOl) closeList(); if (!inUl) { html += "<ul>"; inUl = true; } html += `<li>${mdInline(line.slice(2))}</li>`; }
+        else if (/^\d+\.\s/.test(line)) { if (inUl) closeList(); if (!inOl) { html += "<ol>"; inOl = true; } html += `<li>${mdInline(line.replace(/^\d+\.\s/, ""))}</li>`; }
+        else { closeList(); html += `<p>${mdInline(line)}</p>`; }
+      });
+      closeList();
+      return html;
+    }
+    function renderPRD(mode) {
+      $("#prdWrap").innerHTML = P.prdSections.map(s => `
+        <article class="prd-sec" id="${esc(s.id)}">
+          <h3>${esc(s.title)}</h3>
+          ${mode === "quick" ? `<p>${mdInline(s.quick)}</p>` : renderFullLines(s.full)}
+        </article>
+      `).join("");
+    }
+    $("#prdSeg").querySelectorAll("button").forEach(b => {
+      b.onclick = () => {
+        $("#prdSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+        renderPRD(b.dataset.prd);
+      };
+    });
+    renderPRD("quick");
+  </script>
+</body>
+</html>

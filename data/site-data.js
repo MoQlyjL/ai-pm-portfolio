@@ -68,7 +68,7 @@ window.SITE = {
     "role": "AI 产品经理",
     "status": "2027 届本科应届毕业生 · 广州商学院 · 一周内可到岗实习（每周 5 天）",
     "summary": "兼具 B 端风控 Agent 全链路落地、商业化 Dify 异构工作流编排与开放式生成 Rubric 评测能力，习惯用验证/盲测分离、代码层硬护栏与实测数据驱动每一次产品迭代。",
-    "resumeUrl": "assets/resume.pdf",
+    "resumeUrl": "assets/resume.pdf?v=2",
     "email": "1621892678@qq.com",
     "wechat": "H1621892678",
     "metrics": [
@@ -569,7 +569,7 @@ window.SITE = {
         "greeting": "您好！\n我是 2027 届本科应届毕业生（广州商学院），正在求职 AI 产品经理，一周内可到岗全职实习（每周五天）。\n无论是面试沟通、项目交流，还是想体验线上实机中台，\n都欢迎随时发邮件或加微信联系我～",
         "email": "1621892678@qq.com",
         "wechat": "H1621892678",
-        "resumeUrl": "assets/resume.pdf",
+        "resumeUrl": "assets/resume.pdf?v=2",
         "social": [
           {
             "t": "GitHub",

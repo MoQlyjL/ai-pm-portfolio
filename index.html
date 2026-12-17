@@ -68,7 +68,7 @@ body.dragging #gl{cursor:grabbing}
 .nav button:hover{background:rgba(214,240,79,.55);color:var(--ink)}
 .nav button.on{background:var(--ink);color:#fff}
 body.night .nav button.on{background:var(--lime);color:var(--ink)}
-.tools{display:flex;gap:8px;align-items:center}
+.tools{display:flex;gap:8px;align-items:center;flex:none}
 .daynight{width:40px;height:40px;border-radius:50%;border:0;background:var(--ui-glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;font-size:18px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .daynight:hover{transform:rotate(25deg) scale(1.08)}
 
@@ -468,8 +468,8 @@ body.flat #gl,body.flat #labels{display:none}
 @media (hover:none) and (pointer:coarse){.piano .w,.piano .b{font-size:0}.kbd-only{display:none}.touch-only{display:inline}}
 
 /* ---------- HR 30秒速览按钮 & 一屏式 2D 速览卡 ---------- */
-.tools{display:flex;align-items:center;gap:10px}
-.hrbtn{border:0;background:var(--accent);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;box-shadow:0 8px 24px rgba(226,67,79,.32);transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s}
+.tools{display:flex;align-items:center;gap:10px;flex:none}
+.hrbtn{border:0;background:var(--accent);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none;box-shadow:0 8px 24px rgba(226,67,79,.32);transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s}
 .hrbtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(226,67,79,.42)}
 body.night .hrbtn{background:var(--lime);color:var(--ink);box-shadow:0 8px 24px rgba(214,240,79,.28)}
 #hrmodal{position:fixed;inset:0;z-index:55;display:none;place-items:center;padding:20px;background:rgba(20,24,48,.58);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow-y:auto}
@@ -586,6 +586,89 @@ body.night .avmenu button:hover{background:var(--lime);color:var(--ink)}
 .avhint.hide{opacity:0;pointer-events:none}
 body.night .avhint{background:rgba(28,35,66,.86);color:#FFFDF9;border-color:rgba(255,255,255,.16)}
 
+/* ---------- 实习经历 · 工牌墙 + 工作占比切片 ---------- */
+.ix-wrap{display:grid;grid-template-columns:232px minmax(0,1fr);gap:30px;align-items:start;margin-top:6px}
+.ix-badges{display:flex;flex-direction:column;gap:24px;padding-top:6px}
+.ix-badge{position:relative;display:block;width:100%;padding:24px 0 0;border:0;background:transparent;text-align:left;color:var(--ink);cursor:pointer;transform-origin:50% 0;transition:transform .25s cubic-bezier(.2,.9,.3,1),opacity .25s}
+.ix-badge:nth-child(odd){transform:rotate(-1.6deg)}
+.ix-badge:nth-child(even){transform:rotate(1.4deg)}
+.ix-badge:hover{opacity:1;transform:translateY(-3px) rotate(0)}
+.ix-badge.is-on{transform:translateY(-2px) rotate(0)}
+.ix-badge:not(.is-on){opacity:.72}
+.ix-strap{position:absolute;left:50%;top:0;width:24px;height:48px;margin-left:-12px;border-radius:5px 5px 3px 3px;background:var(--tone,#1C2342);z-index:0}
+.ix-strap::after{content:"";position:absolute;left:50%;top:27px;width:17px;height:17px;margin-left:-8.5px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 3px #B7BCCB}
+.ix-pass{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:152px;padding:15px 16px 14px 18px;border-radius:12px;background:#FFFDF9;border:1.5px solid rgba(28,35,66,.16);box-shadow:0 12px 22px rgba(28,35,66,.12);overflow:hidden}
+.ix-badge.is-on .ix-pass{border-color:var(--tone,#1C2342);box-shadow:0 16px 30px rgba(28,35,66,.18),0 0 0 2px var(--tone,#1C2342)}
+.ix-pass::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--tone,#1C2342)}
+.ix-pass-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 16px 0 4px;font-size:9.5px;letter-spacing:.12em;font-weight:700;color:var(--muted);text-transform:uppercase}
+.ix-pass-top i{font-style:normal;font-family:var(--f-display);font-size:15px;letter-spacing:.04em;color:var(--tone,#1C2342)}
+.ix-pass-co{margin-top:2px;padding:0 16px 0 4px;font-family:var(--f-cn-display);font-size:17px;font-weight:900;line-height:1.38;color:var(--ink);text-wrap:balance}
+.ix-pass-role{padding-left:4px;font-size:12.5px;color:#404866;font-weight:600}
+.ix-pass-date{padding-left:4px;font-size:12px;color:var(--muted);letter-spacing:.02em}
+.ix-pass-code{width:86px;height:12px;margin-top:auto;margin-left:4px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px);opacity:.4}
+.ix-detail{display:none}
+.ix-detail.is-on{display:block;animation:ix-in .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes ix-in{from{opacity:0;transform:translateY(12px)}}
+.ix-dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:2px 0 14px;border-bottom:1px dashed rgba(28,35,66,.16)}
+.ix-dhead h3{margin:0 0 7px;font-family:var(--f-cn-display);font-weight:900;font-size:clamp(21px,2.1vw,28px);line-height:1.25;color:var(--ink);letter-spacing:-.01em;text-wrap:balance}
+.ix-dhead p{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin:0;font-size:13px;color:var(--muted)}
+.ix-dhead p b{font-weight:700;color:var(--ink)}
+.ix-dhead p i{width:4px;height:4px;border-radius:50%;background:var(--tone,#1C2342);display:inline-block}
+.ix-dnum{font-family:var(--f-display);font-size:46px;line-height:1;color:var(--tone,#1C2342);opacity:.17;flex:none;margin-top:-2px}
+.ix-mixhead{display:flex;align-items:center;gap:8px;margin:18px 0 9px;font-size:12.5px}
+.ix-mixhead b{font-size:13px;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+.ix-mixhead span{color:var(--muted)}
+.ix-all{margin-left:auto;border:0;background:transparent;padding:2px 4px;font-size:12px;font-weight:700;color:var(--muted);border-bottom:1px solid currentColor;white-space:nowrap;cursor:pointer}
+.ix-all:hover{color:var(--ink)}
+.ix-mix{display:flex;gap:4px;width:100%}
+.ix-seg{flex-basis:0;min-width:0;height:50px;border:0;border-radius:9px;padding:0 15px;display:flex;align-items:center;justify-content:flex-start;font:inherit;font-weight:800;font-size:16px;line-height:1;letter-spacing:.01em;overflow:hidden;cursor:pointer;animation:ix-grow .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k) * 70ms + 100ms);transition:transform .18s cubic-bezier(.2,.9,.3,1),box-shadow .18s,filter .18s}
+@keyframes ix-grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.ix-seg:hover{filter:brightness(1.06)}
+.ix-seg.is-on,.ix-pill.is-on{box-shadow:0 0 0 2px var(--ink),0 5px 0 rgba(28,35,66,.12);transform:translateY(-2px)}
+.ix-legend{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.ix-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(28,35,66,.11);background:#FFFDF9;border-radius:999px;padding:4px 8px 4px 7px;font:inherit;font-size:11.5px;line-height:1.3;color:var(--ink);cursor:pointer;transition:transform .18s cubic-bezier(.2,.9,.3,1),box-shadow .18s,background .18s,opacity .22s}
+.ix-pill i{width:8px;height:8px;border-radius:50%;background:var(--seg,#1C2342);flex:none;box-shadow:inset 0 0 0 1px rgba(28,35,66,.08)}
+.ix-pill b{font-weight:700;color:var(--muted)}
+.ix-pill:hover,.ix-pill.is-on{background:#fff}
+.ix-pill.is-on b{color:var(--ink)}
+.ix-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.ix-item{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;overflow:hidden;padding:16px 16px 17px 19px;border:1.5px solid rgba(28,35,66,.09);border-radius:16px;background:#FFFDF9;color:var(--ink);font:inherit;text-align:left;appearance:none;cursor:pointer;transition:opacity .22s,transform .22s cubic-bezier(.2,.9,.3,1),box-shadow .22s,border-color .22s}
+.ix-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--seg,#1C2342);opacity:.85}
+.ix-item:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(28,35,66,.09);border-color:rgba(28,35,66,.2)}
+.ix-item.is-on{border-color:var(--ink);box-shadow:0 10px 24px rgba(28,35,66,.12)}
+.ix-detail.has-focus .ix-item:not(.is-on){opacity:.34}
+.ix-detail.has-focus .ix-pill:not(.is-on){opacity:.6}
+.ix-detail.has-focus .ix-seg:not(.is-on){opacity:.55}
+.ix-item-head{display:flex;align-items:flex-start;gap:8px}
+.ix-no{display:inline-grid;place-items:center;flex:none;min-width:30px;height:24px;padding:0 5px;border-radius:7px;background:var(--seg,#1C2342);color:var(--fg,#fff);font-size:11px;font-weight:800;line-height:1;letter-spacing:.03em;margin-top:1px}
+.ix-item-title{font-family:var(--f-cn-display);font-weight:900;font-size:16px;line-height:1.45;color:var(--ink);text-wrap:balance}
+.ix-item-text{display:block;font-size:13.2px;line-height:1.78;color:#404766;font-weight:400}
+.ix-item-text strong{font-weight:800;color:var(--ink);background:linear-gradient(transparent 62%,rgba(214,240,79,.55) 62%);padding:0 1px;white-space:nowrap}
+@media (max-width:900px){
+  .ix-wrap{grid-template-columns:1fr;gap:16px}
+  .ix-badges{flex-direction:row;gap:10px;padding-top:2px}
+  .ix-badge{flex:1;min-width:0;padding-top:20px}
+  .ix-badge:nth-child(n){transform:none}
+  .ix-badge.is-on{transform:translateY(-2px)}
+  .ix-strap{width:18px;height:36px;margin-left:-9px}
+  .ix-strap::after{top:20px;width:13px;height:13px;margin-left:-6.5px;box-shadow:inset 0 0 0 2px #B7BCCB}
+  .ix-pass{min-height:0;padding:11px 12px 12px 14px;gap:3px}
+  .ix-pass-top{padding:0 14px 0 2px;font-size:9px}
+  .ix-pass-top i{font-size:13px}
+  .ix-pass-co{padding:0 14px 0 2px;font-size:15px}
+  .ix-pass-role{padding-left:2px;font-size:11.5px}
+  .ix-pass-date{padding-left:2px;font-size:11px}
+  .ix-pass-code{display:none}
+  .ix-dnum{font-size:36px}
+}
+@media (max-width:640px){
+  .ix-cards{grid-template-columns:1fr}
+  .ix-pass-co{font-size:13.5px}
+  .ix-mixhead span{display:none}
+  .ix-seg{height:42px;padding:0 10px;font-size:14px}
+  .ix-badges{gap:8px}
+}
+
 @media (max-width:860px){
   .proj-grid,.hrprojs{grid-template-columns:1fr}
   .hrmetrics{grid-template-columns:1fr}
@@ -593,6 +676,10 @@ body.night .avhint{background:rgba(28,35,66,.86);color:#FFFDF9;border-color:rgba
 @media (max-width:760px){
   .hrbtn{padding:8px 13px;font-size:12.5px}
   .hrcard{padding:20px 18px}
+}
+@media (min-width:761px) and (max-width:1360px){
+  .nav button{padding:8px 12px}
+  .nav button small{display:none}
 }
 </style>
 </head>
@@ -684,7 +771,7 @@ const pad2 = n => String(n).padStart(2, "0");
 const pick = a => a[Math.floor(Math.random() * a.length)];
 let toastT; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
 
-const TYPE_DEFAULT = { about: ["关于", "about"], journey: ["经历", "experience"], works: ["作品", "works"], products: ["产品", "projects"], projects: ["项目", "projects"], prd: ["PRD", "documents"], logs: ["学习日志", "learning log"], articles: ["文章", "writing"], hobbies: ["爱好", "hobbies"], travel: ["足迹", "travels"], contact: ["联系", "say hi"], chat: ["和我聊聊", "chat"], custom: ["更多", "more"] };
+const TYPE_DEFAULT = { about: ["关于", "about"], internship: ["实习", "internship"], journey: ["经历", "experience"], works: ["作品", "works"], products: ["产品", "projects"], projects: ["项目", "projects"], prd: ["PRD", "documents"], logs: ["学习日志", "learning log"], articles: ["文章", "writing"], hobbies: ["爱好", "hobbies"], travel: ["足迹", "travels"], contact: ["联系", "say hi"], chat: ["和我聊聊", "chat"], custom: ["更多", "more"] };
 const MODS = (SITE.modules || []).filter(m => m && m.type && TYPE_DEFAULT[m.type]).map((m, i) => Object.assign({ id: m.type + (i ? "" : ""), label: TYPE_DEFAULT[m.type][0], en: TYPE_DEFAULT[m.type][1], data: {} }, m));
 MODS.forEach((m, i) => { if (MODS.findIndex(x => x.id === m.id) !== i) m.id = m.id + "-" + i; });
 const MOD = id => MODS.find(m => m.id === id);
@@ -771,6 +858,37 @@ const RENDER = {
       ${(d.toolbox || []).length ? `<div class="h3">工具箱</div><div class="chips">${d.toolbox.map(t => `<i>${esc(t)}</i>`).join("")}</div>` : ""}
       ${(d.badges || []).length ? `<div class="badges">${d.badges.map(b => `<span>${esc(b)}</span>`).join("")}</div>` : ""}</div></div>`;
   },
+  internship(m) {
+    const items = (m.data || {}).items || [];
+    const tones = {
+      blue: [["#1C2342", "#FFFFFF"], ["#3557A8", "#FFFFFF"], ["#8CA4DD", "#1C2342"], ["#D9E2F6", "#1C2342"]],
+      warm: [["#8F3517", "#FFFFFF"], ["#C2572B", "#FFFFFF"], ["#EBA680", "#1C2342"], ["#F8DCCB", "#1C2342"]]
+    };
+    const hl = s => esc(s).replace(/(\d+(?:\.\d+)?(?:\+|%)?(?:\s?(?:份|条|项|个|套))?)/g, "<strong>$1</strong>");
+    const badge = (it, i) => { const p = tones[it.tone] || tones.blue, on = i === 0;
+      return `<button type="button" class="ix-badge${on ? " is-on" : ""}" data-badge="${i}" aria-pressed="${on}" aria-controls="ix-detail-${esc(m.id)}-${i}" style="--tone:${p[0][0]}">
+        <span class="ix-strap" aria-hidden="true"></span>
+        <span class="ix-pass">
+          <span class="ix-pass-top"><i>AI·PM</i><span>INTERN PASS</span></span>
+          <span class="ix-pass-co">${esc(it.company)}</span>
+          <span class="ix-pass-role">${esc(it.role)}</span>
+          <span class="ix-pass-date">${esc(it.period)}</span>
+          <span class="ix-pass-code" aria-hidden="true"></span>
+        </span>
+      </button>`; };
+    const detail = (it, i) => { const p = tones[it.tone] || tones.blue, mix = it.mix || [];
+      return `<section class="ix-detail${i === 0 ? " is-on" : ""}" id="ix-detail-${esc(m.id)}-${i}" data-detail="${i}" aria-label="${esc(it.company)}实习详情" style="--tone:${p[0][0]}">
+        <header class="ix-dhead">
+          <div><h3>${esc(it.company)}</h3><p><b>${esc(it.role)}</b><i aria-hidden="true"></i><span>${esc(it.period)}</span></p></div>
+          <span class="ix-dnum" aria-hidden="true">${pad2(i + 1)}</span>
+        </header>
+        <div class="ix-mixhead"><b>工作内容</b><span>点击色块或条目，聚焦一项</span><button type="button" class="ix-all">显示全部</button></div>
+        <div class="ix-mix" role="group" aria-label="工作内容占比">${mix.map((x, k) => `<button type="button" class="ix-seg ix-hit" data-k="${k}" aria-pressed="false" aria-label="${esc(x.label)} ${x.pct}%" style="flex:${+x.pct || 1} 1 0;background:${p[k % p.length][0]};color:${p[k % p.length][1]};--k:${k}">${esc(x.pct)}%</button>`).join("")}</div>
+        <div class="ix-legend">${mix.map((x, k) => `<button type="button" class="ix-pill ix-hit" data-k="${k}" aria-pressed="false" style="--seg:${p[k % p.length][0]}"><i aria-hidden="true"></i><span>${esc(x.label)}</span><b>${esc(x.pct)}%</b></button>`).join("")}</div>
+        <div class="ix-cards">${(it.items || []).map((c, k) => `<button type="button" class="ix-item ix-hit" data-k="${k}" aria-pressed="false" style="--seg:${p[k % p.length][0]};--fg:${p[k % p.length][1]}"><span class="ix-item-head"><span class="ix-no">${pad2(k + 1)}</span><span class="ix-item-title">${esc(c.title)}</span></span><span class="ix-item-text">${hl(c.text)}</span></button>`).join("")}</div>
+      </section>`; };
+    return head(m) + `<div class="ix"><div class="ix-wrap"><div class="ix-badges" role="group" aria-label="选择实习经历">${items.map(badge).join("")}</div><div class="ix-details">${items.map(detail).join("")}</div></div></div>`;
+  },
   journey(m) { const d = m.data || {}, items = d.items || [];
     let body;
     if (m.style === "timeline") body = `<div class="tl">${items.map((it, i) => `<article style="animation-delay:${i * .06}s"><div class="yr">${esc(it.yr || "")}</div><h4>${esc(String(it.org || "").replace(/\n/g, " "))}<small>${esc(it.title || "")}</small></h4>${it.desc ? `<p style="margin:0">${esc(it.desc)}</p>` : ""}${(it.pts || []).length ? `<ul>${it.pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}</article>`).join("")}</div>`;
@@ -834,6 +952,35 @@ const RENDER = {
 
 /* ---------- 交互初始化 ---------- */
 const INIT = {
+  internship(m, root) {
+    const badges = [...root.querySelectorAll(".ix-badge")], details = [...root.querySelectorAll(".ix-detail")];
+    let cur = Math.max(0, badges.findIndex(b => b.classList.contains("is-on")));
+    const resets = [];
+    details.forEach(detail => {
+      let pinned = null;
+      const setFocus = k => {
+        detail.classList.toggle("has-focus", k !== null);
+        detail.querySelectorAll(".ix-hit").forEach(el => { const on = k !== null && +el.dataset.k === k; el.classList.toggle("is-on", on); el.setAttribute("aria-pressed", String(on)); });
+      };
+      detail.querySelectorAll(".ix-hit").forEach(el => {
+        const k = +el.dataset.k;
+        el.addEventListener("click", () => { pinned = pinned === k ? null : k; setFocus(pinned); });
+        el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && pinned === null) setFocus(k); });
+        el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && pinned === null) setFocus(null); });
+      });
+      const all = detail.querySelector(".ix-all");
+      if (all) all.addEventListener("click", () => { pinned = null; setFocus(null); });
+      resets.push(() => { pinned = null; setFocus(null); });
+    });
+    const show = i => {
+      cur = (i + badges.length) % badges.length;
+      badges.forEach((b, j) => { const on = j === cur; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
+      details.forEach((d, j) => d.classList.toggle("is-on", j === cur));
+      resets.forEach(f => f());
+    };
+    badges.forEach((b, i) => b.addEventListener("click", () => { if (i !== cur) show(i); }));
+    PANEL_KEYS = e => { if (e.key === "ArrowRight") show(cur + 1); if (e.key === "ArrowLeft") show(cur - 1); };
+  },
   journey(m, root) {
     root.querySelectorAll(".case").forEach(b => b.addEventListener("click", () => { const a = b.dataset.art; if (a !== "") openArticle(+a, m.id); }));
     const sp = root.querySelector("#spread"); if (!sp) return;
@@ -1179,6 +1326,30 @@ const PROP_KINDS = {
   neon: { flat: true, b(K, p, C) { const w = p.w || 3.4, h = p.h || 1.2; return K.grp(K.rbox(w + .2, h + .2, .08, "#1C1828", .05), K.at(K.neon(String(p.text || SITE.brand || SITE.name || "hello"), p.color || "#FF5FA2", w, h), 0, 0, .05)); } },
   wallshelf: { flat: true, b(K, p, C) { const w = p.w || 2.6, g = K.grp(K.at(K.rbox(w, .1, .7, p.color2 || "#C9B49A", .02), 0, 0, .35)); addItems(K, g, p.items || ["books", "jar", "plant"], w, .05, .35, C); return g; } },
   wallphone: { flat: true, b(K, p) { const g = K.grp(K.rbox(.75, 1.1, .3, p.color || "#E2434F", .08), K.at(K.rbox(.22, .9, .25, "#C8394A", .08), -.05, .05, .2)); return g; } },
+  lanyard: { flat: true, b(K, p, C) {
+    const AC = C.accent || "#E2434F", INK = C.ink || "#1C2342", bw = .96, bh = 1.28;
+    const face = K.tex(320, 420, (x, W, H) => {
+      x.fillStyle = "#FFFDF9"; x.fillRect(0, 0, W, H);
+      x.fillStyle = INK; x.fillRect(0, 0, W, 88);
+      x.fillStyle = "#D6F04F"; x.beginPath(); x.arc(38, 44, 12, 0, 7); x.fill();
+      x.fillStyle = "#FFFDF9"; x.font = "italic 700 38px Georgia, serif"; x.textBaseline = "middle"; x.textAlign = "left"; x.fillText("AI·PM", 64, 47);
+      x.font = "700 12px Arial, sans-serif"; x.textAlign = "right"; x.fillText("INTERN PASS", W - 22, 47);
+      x.textAlign = "center"; x.fillStyle = INK; x.font = "900 112px 'Noto Serif SC', 'Songti SC', 'Microsoft YaHei', serif"; x.fillText("实习", W / 2, 196);
+      x.font = "700 19px Arial, sans-serif"; x.fillStyle = AC; x.fillText("I N T E R N S H I P", W / 2, 278);
+      x.strokeStyle = "rgba(28,35,66,.25)"; x.lineWidth = 2; x.setLineDash([7, 7]); x.beginPath(); x.moveTo(24, 310); x.lineTo(W - 24, 310); x.stroke(); x.setLineDash([]);
+      x.fillStyle = "rgba(28,35,66,.62)"; x.font = "700 15px Arial, sans-serif"; x.textAlign = "left"; x.fillText("AI PRODUCT MANAGER", 24, 341);
+      for (let i = 0; i < 22; i++) { x.fillStyle = `rgba(28,35,66,${.34 + (i % 3) * .16})`; x.fillRect(24 + i * 8, 362, i % 4 ? 2 : 4, 28); }
+      x.fillStyle = AC; x.beginPath(); x.arc(W - 44, 375, 16, 0, 7); x.fill();
+    });
+    const card = K.rbox(bw, bh, .06, "#FFFDF9", .06); K.at(card, 0, .05, .05);
+    const art = K.plane(bw - .06, bh - .06, face, true); K.at(art, 0, .05, .085);
+    const strapL = K.rbox(.15, .95, .03, AC, .03); K.at(strapL, -.17, 1.03, .035); strapL.rotation.z = -.42;
+    const strapR = K.rbox(.15, .95, .03, AC, .03); K.at(strapR, .17, 1.03, .035); strapR.rotation.z = .42;
+    const pin = K.cyl(.075, .075, .12, "#B9BECF", 12); pin.rotation.x = Math.PI / 2; K.at(pin, 0, 1.47, .06);
+    const clip = K.rbox(.3, .2, .07, "#C7CBD7", .045); K.at(clip, 0, .68, .11);
+    const hole = K.rbox(.17, .065, .03, INK, .03); K.at(hole, 0, .655, .15);
+    return K.grp(card, art, strapL, strapR, pin, clip, hole);
+  } },
   clock: { flat: true, b(K, p) { const g = K.grp(K.rot(K.cyl(.55, .55, .1, p.color || "#FFFDF9", 32), Math.PI / 2, 0, 0), K.rot(K.tor(.55, .05, "#1C2342"), 0, 0, 0)); const hand = (l, a) => { const m = K.box(.05, l, .03, "#1C2342"); m.geometry.translate(0, l / 2, 0); m.position.z = .08; m.rotation.z = a; return m; }; g.add(hand(.35, -.6), hand(.25, 1.9)); return g; } },
   // —— 放在地上的物件（用 x、z 定位；wall:"back"/"left" 会自动贴墙）——
   easel: { b(K, p, C) { const WD = p.color2 || "#C9A57E"; const cv = K.tex(320, 260, (x, w, h) => { x.fillStyle = "#FFFDF9"; x.fillRect(0, 0, w, h); x.fillStyle = "#E3ECFA"; x.fillRect(0, 0, w, h * .6); x.fillStyle = C.accent; x.beginPath(); x.moveTo(0, h * .7); x.quadraticCurveTo(w * .4, h * .4, w, h * .62); x.lineTo(w, h); x.lineTo(0, h); x.fill(); x.fillStyle = "#FFD84D"; x.beginPath(); x.arc(w * .72, h * .28, 34, 0, 7); x.fill(); });

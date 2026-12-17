@@ -157,7 +157,7 @@ window.SITE = {
       "title": "你好，我是 AI PM 求职者黄博",
       "subtitle": "Builder & Evaluator.",
       "data": {
-        "photo": "media/avatar.jpg",
+        "photo": "media/avatar.jpg?v=2",
         "bio": "2027 届本科应届毕业生，求职 AI 产品经理。坚持“先定业务边界与验收红线，再动手做原型”，兼具 B 端风控 Agent 全链路落地、商业化 Dify 异构工作流编排与开放式生成 Rubric 评测能力，习惯用验证/盲测分离、代码层硬护栏与实测数据驱动每一次产品迭代。",
         "stickers": [
           ["AI PM", "27届本科应届生"],
